@@ -297,27 +297,44 @@ body.dmode #disp{display:grid}
 .d-chip.warn{color:#140f03;background:var(--d-warn);border-color:var(--d-warn)}
 
 /* panel: pots */
-.d-pagebar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.d-pagebar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .d-pagebar .lbl{font-size:11px;letter-spacing:.12em;color:var(--d-dim);margin-right:4px}
 #disp .d-pagebar button{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.1em;position:relative}
 #disp .d-pagebar button.dev::after{content:'';position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--d-hot);box-shadow:0 0 6px var(--d-hot)}
 .d-pagebar .note{margin-left:auto;font-size:12px;color:var(--d-dim)}
 .d-knobs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
 .d-knob{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;border-radius:14px;background:var(--d-pan2);border:1px solid transparent;touch-action:none;transition:border-color .15s,background .15s}
-.d-knob.focus{border-color:var(--d-acc);background:#1b2a31}
+.d-knob.focus{border-color:var(--kc,var(--d-acc));background:#1b2a31}
 .d-knob.hw{border-color:var(--d-hot)}
 .d-knob.none{opacity:.35}
 .d-knob svg{width:100%;max-width:92px;aspect-ratio:1;overflow:visible}
 .d-knob .trk{fill:none;stroke:#2b313c;stroke-width:7;stroke-linecap:round}
-.d-knob .val{fill:none;stroke:var(--d-acc);stroke-width:7;stroke-linecap:round}
+.d-knob .val{fill:none;stroke:var(--kc,var(--d-acc));stroke-width:7;stroke-linecap:round}
 .d-knob .cap{fill:#2a2f39;stroke:#3a414d;stroke-width:1.5}
 .d-knob .ptr{stroke:var(--d-txt);stroke-width:3;stroke-linecap:round}
 .d-knob .pos{fill:var(--d-hot);opacity:0;transition:opacity .2s}
 .d-knob.pick .pos{opacity:1}
 .d-knob .no{font:600 10px/1 ui-monospace,Menlo,monospace;color:var(--d-dim)}
 .d-knob .nm{font-size:12px;font-weight:600;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
-.d-knob .vl{font:12px/1.2 ui-monospace,"SF Mono",Menlo,monospace;color:var(--d-acc);white-space:nowrap}
+.d-knob .vl{font:12px/1.2 ui-monospace,"SF Mono",Menlo,monospace;color:var(--kc,var(--d-acc));white-space:nowrap}
 .d-knob.pick .vl::after{content:' ⇢';color:var(--d-hot)}
+.d-knob.col .cap{stroke:var(--kc)}
+.d-knobs.edit .d-knob{border:1px dashed var(--d-line);cursor:pointer}
+.d-knobs.edit .d-knob .no::after{content:' ✎'}
+#disp .d-pagebar .d-edit{padding:7px 12px;letter-spacing:0;font-weight:500}
+#disp .d-pagebar .d-edit.on{background:var(--d-acc);color:#06141a;border-color:var(--d-acc)}
+#disp .d-pcur{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;margin-bottom:6px}
+#disp .d-pcur b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#disp .d-pcur span{color:var(--d-acc);font-size:13px}
+.d-pnote{font-size:12px;color:var(--d-dim);margin:2px 0 10px}
+.d-plbl{display:block;font-size:11px;letter-spacing:.12em;color:var(--d-dim);text-transform:uppercase;margin:8px 0 6px}
+.d-swatches{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+#disp .d-swatches button{width:40px;height:40px;padding:0;border-radius:50%;border:2px solid transparent;flex:none}
+#disp .d-swatches button.std{background:var(--d-acc)}
+#disp .d-swatches button.on{border-color:var(--d-txt);box-shadow:0 0 0 2px var(--d-bg,#0d1117)}
+.d-rplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+#disp .d-rplist button{text-align:left;padding:10px 12px;font-size:14px}
+#disp .d-rplist button.on{background:var(--d-acc);color:#071216;border-color:var(--d-acc)}
 
 /* panel: hardware buttons + switches */
 .d-hw{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:stretch}
@@ -508,7 +525,7 @@ body.dmode #disp{display:grid}
   .d-grid{grid-template-columns:repeat(4,1fr)}
   .d-banksel{display:flex}
   .d-grid .bk, .d-grid .d-tile.other{display:none}
-  .d-mixer{grid-template-columns:repeat(9,1fr)}
+  .d-mixer{grid-template-columns:repeat(11,1fr)}
   .d-fader{height:120px;width:34px}
   .d-pagemap{grid-template-columns:70px repeat(8,1fr)}
   .d-pagemap .pg{grid-column:auto;flex-direction:column}
@@ -529,7 +546,7 @@ body.dmode #disp{display:grid}
   <span id="stSd" class="pill">SD –</span>
   <span id="stCpu" class="pill">CPU –</span>
   <span id="stSave" class="pill ok" hidden title="Delay und Hall laufen gerade in der sparsamen Version. Einstellen im Tab Effekte.">Eco</span>
-  <span id="stEco" class="pill warn" hidden title="Die CPU war am Limit. React, Delay und Hall sind aus, bis du im Tab Effekte ein Modul abschaltest oder sie auf null stellst.">CPU-Schutz aktiv</span>
+  <span id="stEco" class="pill warn" hidden title="Die CPU war am Limit. Das Gerät spielt für eine Weile weniger Bänder (das Preset behält seine Zahl) oder schaltet als Letztes die Effekte kurz ab. Sobald wieder Luft ist, kommt alles von selbst zurück.">CPU-Schutz</span>
   <div id="transport" class="old">
     <button id="btnPlay" title="Start: Welle und Takt beginnen von vorn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
     <button id="btnStop" title="Stopp: Welle, LFOs und Sequencer bleiben stehen, der Klang läuft weiter. Noch einmal drücken = an derselben Stelle weiter"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></button>
@@ -620,8 +637,11 @@ body.dmode #disp{display:grid}
       <div class="row"><button id="btnFrz">Klang einfrieren</button><span id="frzInfo" class="muted"></span></div>
       <div class="grid" id="grpFrz" style="margin-top:10px"></div>
       <p class="muted hint">Macht aus dem Moment vor dem Drücken eine endlose Fläche, die Welle läuft darin weiter. Am Gerät: SHIFT + Taster 11. „Live level“ lässt dein Spiel darüber laufen, „Size“ klein = Stottern, groß = Wolke, „Shimmer“ mischt eine Oktave höher dazu.</p></div>
-    <div class="card" data-stage="filter" data-mod="on.res" data-pic="res"><h2>Filter + Reso</h2><div class="grid" id="grpRes"></div>
+    <div class="card" data-stage="filter" data-mod="on.res" data-pic="res"><h2>Filter + Reso</h2>
+      <div class="row" style="margin-bottom:10px"><span class="muted">Resonator-Preset</span><select id="resPreset" style="flex:1;min-width:0"></select></div>
+      <div class="grid" id="grpRes"></div>
       <div class="row" style="margin-top:10px"><span class="muted">Klingt gerade:</span> <b id="chordNow">–</b></div>
+      <p class="muted hint" id="resModeHint"></p>
       <p class="muted hint">Stimmt die Bänder auf Töne: Aus Drums oder Rauschen wird ein Akkord, die Welle wandert hindurch. Ein per MIDI gespielter Akkord klingt, bis du den nächsten spielst. „Chord“ oder „Chord root“ verstellen holt den Akkord des Presets zurück. Am Gerät: SHIFT + Taster 14 bis „Akkorde“, dann Taster 1–7.</p>
       <div class="grid" id="grpResAuto" style="margin-top:10px"></div>
       <p class="muted hint">Auto-Stimmung hört auf den Eingang: „Root follows input“ nimmt den Grundton der Tonart und behält deinen Akkord-Typ, „Key follows input“ wechselt zusätzlich zwischen Dur und Moll, „Notes of the input“ nimmt die Töne, die am meisten klingen. „Auto tune speed“: wie lange er zuhört, bevor er umstimmt. Ein per MIDI gespielter Akkord hat Vorrang; die Taster 1–7 spielen dann in der erkannten Tonart.</p></div>
@@ -1166,7 +1186,7 @@ window.WF_PARAMS = [
   {id:417,key:"morph.slot",name:"Morph slot",min:0,max:64,def:0,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:418,key:"mo.len",name:"Motion length",min:0,max:30,def:0,type:0,curve:0,unit:"s",flags:12,enumKeys:[],enumNames:[]},
   {id:419,key:"mo.beats",name:"Motion beats",min:0,max:64,def:0,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
-  {id:420,key:"mo1.param",name:"Motion 1 target",min:-1,max:603,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
+  {id:420,key:"mo1.param",name:"Motion 1 target",min:-1,max:616,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:421,key:"mo1.p1",name:"Motion 1 point 1",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:422,key:"mo1.p2",name:"Motion 1 point 2",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:423,key:"mo1.p3",name:"Motion 1 point 3",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
@@ -1199,7 +1219,7 @@ window.WF_PARAMS = [
   {id:450,key:"mo1.p30",name:"Motion 1 point 30",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:451,key:"mo1.p31",name:"Motion 1 point 31",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:452,key:"mo1.p32",name:"Motion 1 point 32",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
-  {id:453,key:"mo2.param",name:"Motion 2 target",min:-1,max:603,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
+  {id:453,key:"mo2.param",name:"Motion 2 target",min:-1,max:616,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:454,key:"mo2.p1",name:"Motion 2 point 1",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:455,key:"mo2.p2",name:"Motion 2 point 2",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:456,key:"mo2.p3",name:"Motion 2 point 3",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
@@ -1232,7 +1252,7 @@ window.WF_PARAMS = [
   {id:483,key:"mo2.p30",name:"Motion 2 point 30",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:484,key:"mo2.p31",name:"Motion 2 point 31",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:485,key:"mo2.p32",name:"Motion 2 point 32",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
-  {id:486,key:"mo3.param",name:"Motion 3 target",min:-1,max:603,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
+  {id:486,key:"mo3.param",name:"Motion 3 target",min:-1,max:616,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:487,key:"mo3.p1",name:"Motion 3 point 1",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:488,key:"mo3.p2",name:"Motion 3 point 2",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:489,key:"mo3.p3",name:"Motion 3 point 3",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
@@ -1265,7 +1285,7 @@ window.WF_PARAMS = [
   {id:516,key:"mo3.p30",name:"Motion 3 point 30",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:517,key:"mo3.p31",name:"Motion 3 point 31",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:518,key:"mo3.p32",name:"Motion 3 point 32",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
-  {id:519,key:"mo4.param",name:"Motion 4 target",min:-1,max:603,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
+  {id:519,key:"mo4.param",name:"Motion 4 target",min:-1,max:616,def:-1,type:1,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:520,key:"mo4.p1",name:"Motion 4 point 1",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:521,key:"mo4.p2",name:"Motion 4 point 2",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:522,key:"mo4.p3",name:"Motion 4 point 3",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
@@ -1299,7 +1319,7 @@ window.WF_PARAMS = [
   {id:550,key:"mo4.p31",name:"Motion 4 point 31",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:551,key:"mo4.p32",name:"Motion 4 point 32",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:12,enumKeys:[],enumNames:[]},
   {id:552,key:"res.mix",name:"Resonator",min:0,max:1,def:0,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
-  {id:553,key:"res.chord",name:"Chord",min:0,max:28,def:0,type:3,curve:0,unit:"",flags:4,enumKeys:["major","minor","sus2","sus4","maj7","min7","dom7","min9","power","octave","penta","maj6","min6","add9","minadd9","maj9","dom9","sus47","minmaj7","dim","dim7","m7b5","aug","lydian","quartal","majpenta","wholetone","hirajoshi","insen"],enumNames:["Major","Minor","Sus 2","Sus 4","Major 7","Minor 7","Dominant 7","Minor 9","Power (5th)","Octaves","Pentatonic","Major 6","Minor 6","Add 9","Minor add 9","Major 9","Dominant 9","7 Sus 4","Minor major 7","Diminished","Diminished 7","Half diminished","Augmented","Major 7 #11","Quartal","Major pentatonic","Whole tone","Hirajoshi","Insen"]},
+  {id:553,key:"res.chord",name:"Chord",min:0,max:31,def:0,type:3,curve:0,unit:"",flags:4,enumKeys:["major","minor","sus2","sus4","maj7","min7","dom7","min9","power","octave","penta","maj6","min6","add9","minadd9","maj9","dom9","sus47","minmaj7","dim","dim7","m7b5","aug","lydian","quartal","majpenta","wholetone","hirajoshi","insen","sus24","add9b6","minadd4"],enumNames:["Major","Minor","Sus 2","Sus 4","Major 7","Minor 7","Dominant 7","Minor 9","Power (5th)","Octaves","Pentatonic","Major 6","Minor 6","Add 9","Minor add 9","Major 9","Dominant 9","7 Sus 4","Minor major 7","Diminished","Diminished 7","Half diminished","Augmented","Major 7 #11","Quartal","Major pentatonic","Whole tone","Hirajoshi","Insen","Sus 2 4","Add 9 b6","Minor add 4"]},
   {id:554,key:"res.root",name:"Chord root",min:0,max:11,def:0,type:3,curve:0,unit:"",flags:4,enumKeys:["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],enumNames:["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]},
   {id:555,key:"res.octave",name:"Resonator octave",min:-2,max:2,def:0,type:1,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
   {id:556,key:"res.decay",name:"Resonator ring",min:0.0500000007,max:10,def:1.5,type:0,curve:1,unit:"s",flags:4,enumKeys:[],enumNames:[]},
@@ -1349,11 +1369,24 @@ window.WF_PARAMS = [
   {id:600,key:"sup.detail",name:"Tame detail",min:0,max:1,def:0.5,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
   {id:601,key:"sup.speed",name:"Tame speed",min:0,max:1,def:0.5,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
   {id:602,key:"sup.delta",name:"Tame listen",min:0,max:1,def:0,type:2,curve:0,unit:"",flags:1,enumKeys:["0","1"],enumNames:["Off","On"]},
-  {id:603,key:"out.width",name:"Output width",min:0,max:2,def:1,type:0,curve:0,unit:"",flags:1,enumKeys:[],enumNames:[]}
+  {id:603,key:"out.width",name:"Output width",min:0,max:2,def:1,type:0,curve:0,unit:"",flags:1,enumKeys:[],enumNames:[]},
+  {id:604,key:"dly.send",name:"Delay send",min:0,max:1,def:1,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:605,key:"rev.send",name:"Reverb send",min:0,max:1,def:1,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:606,key:"res.mode",name:"Resonator mode",min:0,max:1,def:0,type:3,curve:0,unit:"",flags:4,enumKeys:["bands","spectral"],enumNames:["Bands","Spectral"]},
+  {id:607,key:"res.harm",name:"Harmonics",min:1,max:256,def:64,type:1,curve:1,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:608,key:"res.stretch",name:"Partial stretch",min:-1,max:1,def:0,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:609,key:"res.shift",name:"Partial shift",min:-48,max:48,def:0,type:0,curve:0,unit:"st",flags:4,enumKeys:[],enumNames:[]},
+  {id:610,key:"res.lfdamp",name:"LF damping",min:0,max:1,def:0.200000003,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:611,key:"res.motion",name:"Spectral motion",min:0,max:3,def:0,type:3,curve:0,unit:"",flags:4,enumKeys:["none","chorus","wander","granular"],enumNames:["None","Chorus","Wander","Granular"]},
+  {id:612,key:"res.mrate",name:"Motion rate",min:0,max:1,def:0.300000012,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:613,key:"res.mamt",name:"Pitch motion",min:0,max:2,def:0.300000012,type:0,curve:0,unit:"st",flags:4,enumKeys:[],enumNames:[]},
+  {id:614,key:"res.unison",name:"Unison",min:1,max:4,def:1,type:1,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:615,key:"res.uniamt",name:"Unison detune",min:0,max:1,def:0.100000001,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]},
+  {id:616,key:"res.send",name:"Resonator send",min:0,max:2,def:1,type:0,curve:0,unit:"",flags:4,enumKeys:[],enumNames:[]}
 ];
 window.WF_LAYOUT = {band0:28,mod0:60,modStride:33,slot0:225,slotStride:4,numMods:5,numSlots:40,maxBands:32,seqSteps:16,modStep0:17};
 window.WF_BANDS = {count:[4,8,12,16,24,32],hz:[[[96,443,2036,9354],[66,141,303,649,1391,2981,6389,13695],[58,96,160,267,443,737,1225,2036,3385,5627,9354,15551],[54,80,117,171,250,366,536,785,1149,1683,2464,3607,5280,7731,11318,16571],[51,66,85,110,141,182,235,303,390,503,649,837,1079,1391,1793,2312,2981,3843,4955,6389,8238,10622,13695,17658],[49,60,72,88,106,128,155,188,227,275,333,403,487,590,714,864,1045,1264,1530,1851,2240,2710,3279,3967,4800,5808,7028,8504,10290,12450,15064,18228]],[[40,224,971,5000],[40,106,224,467,971,2018,4191,12000],[40,79,138,224,367,596,971,1581,2575,4191,6185,12000],[40,68,106,157,224,325,467,674,971,1400,2018,2908,4191,5541,7707,12000],[40,59,79,106,138,177,224,287,367,467,596,761,971,1239,1581,2018,2575,3285,4191,5049,6185,7707,9502,12000],[40,56,68,87,106,132,157,190,224,274,325,396,467,570,674,822,971,1186,1400,1709,2018,2463,2908,3550,4191,4866,5541,6624,7707,9128,10550,13000]]]};
-window.WF_CHORDS = [[0,4,7],[0,3,7],[0,2,7],[0,5,7],[0,4,7,11],[0,3,7,10],[0,4,7,10],[0,2,3,7,10],[0,7],[0],[0,3,5,7,10],[0,4,7,9],[0,3,7,9],[0,2,4,7],[0,2,3,7],[0,2,4,7,11],[0,2,4,7,10],[0,5,7,10],[0,3,7,11],[0,3,6],[0,3,6,9],[0,3,6,10],[0,4,8],[0,4,6,7,11],[0,3,5,10],[0,2,4,7,9],[0,2,4,6,8],[0,2,3,7,8],[0,1,5,7,10]];
+window.WF_CHORDS = [[0,4,7],[0,3,7],[0,2,7],[0,5,7],[0,4,7,11],[0,3,7,10],[0,4,7,10],[0,2,3,7,10],[0,7],[0],[0,3,5,7,10],[0,4,7,9],[0,3,7,9],[0,2,4,7],[0,2,3,7],[0,2,4,7,11],[0,2,4,7,10],[0,5,7,10],[0,3,7,11],[0,3,6],[0,3,6,9],[0,3,6,10],[0,4,8],[0,4,6,7,11],[0,3,5,10],[0,2,4,7,9],[0,2,4,6,8],[0,2,3,7,8],[0,1,5,7,10],[0,2,5],[0,2,8],[0,3,5]];
 window.WF_FACTORY = [
   "version=2\nname=Basic 01\nfilter=analog\nbands=16\nin_gain=0\nout_gain=0\nmix=1\nstereo=1\nwidth=1\nmono_freq=45\nsync=0\nrate=0.68938\ndivmod=straight\nmultiply=1\nripple=0\noffset=0\ninvert=0\ngravity=0\nscan=1\nreverse=1\nlow_cut=45\nlow_gain=0\nlow_slope=0\nhigh_cut=20050\nhigh_gain=0\nhigh_slope=0\nband1=1\nband2=1\nband3=1\nband4=1\nband5=1\nband6=1\nband7=1\nband8=1\nband9=1\nband10=1\nband11=1\nband12=1\nband13=1\nband14=1\nband15=1\nband16=1\nband17=1\nband18=1\nband19=1\nband20=1\nband21=1\nband22=1\nband23=1\nband24=1\nband25=1\nband26=1\nband27=1\nband28=1\nband29=1\nband30=1\nband31=1\nband32=1\nm1.type=lfo\nm1.shape=sine\nm1.sync=0\nm1.rate=0.5\nm1.feel=straight\nm1.phase=0.52727\nm1.slew=0\nm1.trig=free\nm2.type=lfo\nm2.shape=sine\nm2.sync=1\nm2.div=8bar\nm2.rate=0.5\nm2.feel=straight\nm2.phase=0\nm2.slew=0\nm2.trig=free\nm3.type=lfo\nm3.shape=sine\nm3.sync=0\nm3.rate=0.20364\nm3.feel=straight\nm3.phase=0\nm3.slew=0\nm3.trig=free\nm4.type=sequencer\nm4.sync=1\nm4.div=1/8\nm4.rate=8.75477\nm4.feel=straight\nm4.slew=0\nm4.start=1\nm4.end=8\nm4.step1=0\nm4.step2=0\nm4.step3=0\nm4.step4=1\nm4.step5=0\nm4.step6=0\nm4.step7=0\nm4.step8=0\nm4.trigs=1\nm5.type=sequencer\nm5.sync=1\nm5.div=1/8\nm5.rate=4\nm5.feel=straight\nm5.slew=0\nm5.start=1\nm5.end=8\nm5.step1=0\nm5.step2=0\nm5.step3=0\nm5.step4=0\nm5.step5=0\nm5.step6=0\nm5.step7=0\nm5.step8=0\nm5.trigs=1\ns3.src=mod1\ns3.dst=invert\ns3.amt=1\ns3.bip=1\ns4.src=mod2\ns4.dst=m1_phase\ns4.amt=0.5\ns4.bip=1\ns5.src=none\ns5.dst=none\ns5.amt=0\ns6.src=none\ns6.dst=none\ns6.amt=0\n",
   "version=2\nname=Basic 02\nfilter=analog\nbands=16\nin_gain=0\nout_gain=0\nmix=1\nstereo=1\nwidth=1\nmono_freq=45\nsync=0\nrate=0.256\ndivmod=straight\nmultiply=1.375\nripple=0\noffset=0\ninvert=-0.03\ngravity=0\nscan=0.509\nreverse=1\nlow_cut=45\nlow_gain=0\nlow_slope=0\nhigh_cut=20050\nhigh_gain=0\nhigh_slope=0\nband1=1\nband2=1\nband3=1\nband4=1\nband5=1\nband6=1\nband7=1\nband8=1\nband9=1\nband10=1\nband11=1\nband12=1\nband13=1\nband14=1\nband15=1\nband16=1\nband17=1\nband18=1\nband19=1\nband20=1\nband21=1\nband22=1\nband23=1\nband24=1\nband25=1\nband26=1\nband27=1\nband28=1\nband29=1\nband30=1\nband31=1\nband32=1\nm1.type=lfo\nm1.shape=sine\nm1.sync=0\nm1.rate=0.20274\nm1.feel=straight\nm1.phase=0.52727\nm1.slew=0\nm1.trig=free\nm2.type=lfo\nm2.shape=sine\nm2.sync=0\nm2.rate=0.37022\nm2.feel=straight\nm2.phase=0\nm2.slew=0\nm2.trig=free\nm3.type=lfo\nm3.shape=sine\nm3.sync=0\nm3.rate=0.20364\nm3.feel=straight\nm3.phase=0\nm3.slew=0\nm3.trig=free\nm4.type=sequencer\nm4.sync=1\nm4.div=1/8\nm4.rate=8.75477\nm4.feel=straight\nm4.slew=0\nm4.start=1\nm4.end=8\nm4.step1=0\nm4.step2=0\nm4.step3=0\nm4.step4=1\nm4.step5=0\nm4.step6=0\nm4.step7=0\nm4.step8=0\nm4.trigs=1\nm5.type=sequencer\nm5.sync=1\nm5.div=1/8\nm5.rate=4\nm5.feel=straight\nm5.slew=0\nm5.start=1\nm5.end=8\nm5.step1=0\nm5.step2=0\nm5.step3=0\nm5.step4=0\nm5.step5=0\nm5.step6=0\nm5.step7=0\nm5.step8=0\nm5.trigs=1\ns3.src=mod1\ns3.dst=multiply\ns3.amt=0.18\ns3.bip=1\ns4.src=mod2\ns4.dst=invert\ns4.amt=0.98\ns4.bip=1\ns5.src=mod1\ns5.dst=offset\ns5.amt=-0.45\ns5.bip=1\ns6.src=none\ns6.dst=none\ns6.amt=0\n",
@@ -1435,6 +1468,27 @@ window.WF_EXTRA = [
   "version=2\nname=Echo Cloud\nchain=delay-freeze-filter-reverb\nbands=8\nmix=1\nrate=0.5\nsync=1\nripple=0.2\ndly.mix=0.5\ndly.time=0.33\ndly.feedback=0.6\ndly.tilt=0.5\nrev.mix=0.35\nrev.size=0.6\nrev.decay=6\nrev.mod=0.5\ndly.mode=echo\ndly.style=tape\ndly.wow=0.4\ndly.drive=0.4\n",
   "version=2\nname=Silver Plate\nchain=filter-freeze-delay-reverb\nbands=16\nmix=1\nrate=0.25\nripple=0.15\nrev.mode=plate\nrev.mix=0.4\nrev.size=0.5\nrev.decay=2.8\nrev.predelay=0.012\nrev.damp=0.25\nrev.lowcut=180\nrev.mod=0.3\nrev.width=1.1\n",
   "version=2\nname=Shimmer Cathedral\nchain=filter-freeze-delay-reverb\nbands=8\nmix=1\nrate=0.12\nripple=0.25\nrev.mode=shimmer\nrev.mix=0.55\nrev.size=0.85\nrev.decay=14\nrev.predelay=0.04\nrev.damp=0.45\nrev.lowcut=140\nrev.mod=0.6\nrev.shimmer=0.3\nrev.shpitch=octave_fifth\nrev.width=1.3\nrev.duck=0.3\n"
+];
+window.WF_RES_PRESETS = [
+  {name:"Moll weich",spectral:false,values:{"res.mode":0,"res.chord":1,"res.root":7,"res.octave":0,"res.decay":2.9,"res.bright":0.86,"res.detune":0.4,"res.lowcut":20,"res.mix":0.49,"res.send":1}},
+  {name:"Moll endlos",spectral:false,values:{"res.mode":0,"res.chord":1,"res.root":2,"res.octave":1,"res.decay":10,"res.bright":1,"res.detune":0.4,"res.lowcut":20,"res.mix":1,"res.send":0.8}},
+  {name:"Moll hell",spectral:false,values:{"res.mode":0,"res.chord":1,"res.root":0,"res.octave":1,"res.decay":1.4,"res.bright":0.87,"res.detune":0.25,"res.lowcut":20,"res.mix":1,"res.send":1}},
+  {name:"Tiefer Bass D",spectral:false,values:{"res.mode":0,"res.chord":9,"res.root":2,"res.octave":-1,"res.decay":0.73,"res.bright":1,"res.detune":0.45,"res.lowcut":20,"res.mix":1,"res.send":1}},
+  {name:"Tiefer Bass C",spectral:false,values:{"res.mode":0,"res.chord":9,"res.root":0,"res.octave":-1,"res.decay":0.73,"res.bright":1,"res.detune":0.45,"res.lowcut":20,"res.mix":1,"res.send":1}},
+  {name:"Sus offen",spectral:false,values:{"res.mode":0,"res.chord":29,"res.root":2,"res.octave":1,"res.decay":0.73,"res.bright":0.7,"res.detune":0.4,"res.lowcut":136,"res.mix":1,"res.send":1}},
+  {name:"Halbvermindert",spectral:false,values:{"res.mode":0,"res.chord":21,"res.root":1,"res.octave":-1,"res.decay":2.7,"res.bright":0.89,"res.detune":0.8,"res.lowcut":600,"res.mix":0.57,"res.send":1}},
+  {name:"Moll kurz",spectral:false,values:{"res.mode":0,"res.chord":1,"res.root":3,"res.octave":1,"res.decay":0.73,"res.bright":0.7,"res.detune":0.4,"res.lowcut":136,"res.mix":1,"res.send":1}},
+  {name:"Hohe Glocke",spectral:false,values:{"res.mode":0,"res.chord":9,"res.root":5,"res.octave":2,"res.decay":1.7,"res.bright":0.72,"res.detune":1,"res.lowcut":20,"res.mix":0.61,"res.send":1}},
+  {name:"Schwebend",spectral:false,values:{"res.mode":0,"res.chord":31,"res.root":10,"res.octave":-1,"res.decay":2.6,"res.bright":0.93,"res.detune":1,"res.lowcut":145,"res.mix":0.57,"res.send":1}},
+  {name:"Sext-Klang",spectral:false,values:{"res.mode":0,"res.chord":30,"res.root":7,"res.octave":0,"res.decay":2.6,"res.bright":0.98,"res.detune":0.25,"res.lowcut":20,"res.mix":1,"res.send":1}},
+  {name:"Tropfende Körner",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":9,"res.octave":1,"res.decay":7.5,"res.bright":0.54,"res.lfdamp":0.44,"res.harm":256,"res.stretch":-0.36,"res.shift":24,"res.motion":3,"res.mrate":0.45,"res.mamt":0,"res.unison":1,"res.uniamt":0.05,"res.send":1.2,"res.mix":0.35,"res.detune":0,"res.lowcut":20}},
+  {name:"Trommel-Ton",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":1,"res.octave":-1,"res.decay":0.8,"res.bright":0.77,"res.lfdamp":0.21,"res.harm":206,"res.stretch":0.22,"res.shift":6,"res.motion":0,"res.mrate":0.3,"res.mamt":0,"res.unison":1,"res.uniamt":0.07,"res.send":0.77,"res.mix":0.65,"res.detune":0,"res.lowcut":20}},
+  {name:"Schnee-Trommel",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":10,"res.octave":2,"res.decay":4.4,"res.bright":0.49,"res.lfdamp":0.21,"res.harm":256,"res.stretch":0.22,"res.shift":48,"res.motion":2,"res.mrate":0.35,"res.mamt":2,"res.unison":3,"res.uniamt":0.44,"res.send":1.49,"res.mix":0.5,"res.detune":0,"res.lowcut":20}},
+  {name:"Tiefe Trommel",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":9,"res.octave":0,"res.decay":0.08,"res.bright":0.88,"res.lfdamp":0,"res.harm":256,"res.stretch":-0.78,"res.shift":-12,"res.motion":2,"res.mrate":0.6,"res.mamt":2,"res.unison":1,"res.uniamt":0.01,"res.send":2,"res.mix":0.55,"res.detune":0,"res.lowcut":20}},
+  {name:"Metall-Fahne",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":9,"res.octave":0,"res.decay":10,"res.bright":0.41,"res.lfdamp":0.37,"res.harm":256,"res.stretch":0,"res.shift":7,"res.motion":2,"res.mrate":0.15,"res.mamt":1.28,"res.unison":2,"res.uniamt":0,"res.send":0.8,"res.mix":0.5,"res.detune":0,"res.lowcut":20}},
+  {name:"Spiegel",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":0,"res.octave":1,"res.decay":1.18,"res.bright":0.45,"res.lfdamp":0.5,"res.harm":4,"res.stretch":0.02,"res.shift":-3.35,"res.motion":1,"res.mrate":0.55,"res.mamt":0,"res.unison":2,"res.uniamt":0.13,"res.send":1.4,"res.mix":0.5,"res.detune":0,"res.lowcut":20}},
+  {name:"Roboter",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":2,"res.octave":0,"res.decay":1.33,"res.bright":0.72,"res.lfdamp":0.51,"res.harm":256,"res.stretch":1,"res.shift":36,"res.motion":0,"res.mrate":0.3,"res.mamt":0,"res.unison":1,"res.uniamt":0.12,"res.send":0.7,"res.mix":0.6,"res.detune":0,"res.lowcut":20}},
+  {name:"Wandernd",spectral:true,values:{"res.mode":1,"res.chord":9,"res.root":9,"res.octave":1,"res.decay":5.1,"res.bright":0.9,"res.lfdamp":0.15,"res.harm":256,"res.stretch":0,"res.shift":12,"res.motion":2,"res.mrate":0.5,"res.mamt":0.24,"res.unison":3,"res.uniamt":0.01,"res.send":0.9,"res.mix":0.5,"res.detune":0,"res.lowcut":20}}
 ];
 
 </script>
@@ -1681,10 +1735,14 @@ const undoLog = (() => {
 
 // ------------------------------------------------- live parameter sending
 const dirty = new Map(); let flushTimer = null;
+/** parameters the connected firmware does not know yet (newer editor) */
+const devKnows = p => !dev || !(+deviceInfo.params) || p.id < +deviceInfo.params;
+let unknownWarned = new Set();
 function sendParam(p, v){
   undoLog.note(p, v);
   state.values[p.id] = v;
   if(!dev) return;
+  if(!devKnows(p)){ if(!unknownWarned.has(p.key)){ unknownWarned.add(p.key); toast('„' + p.name + '“ braucht eine neuere Firmware'); } return; }
   touched.set(p.id, Date.now());
   dirty.set(p.key, fileValue(p, v)); // choices by name: "4" is four bands, not the fifth choice
   if(!flushTimer) flushTimer = setTimeout(flushParams, 8);
@@ -1717,7 +1775,7 @@ async function sendWholePreset(values, name){
   state.values = values.map((v, i) => keepsValue(P[i]) ? state.values[i] : v); state.name = name; undoLog.whole(was); refreshAll();
   if(!dev) return;
   // rarely used parameters only if they change; motion targets always (the device may have dropped them)
-  for(const p of P){ if(!keepsValue(p) && !((p.flags & F_SPARSE) && before[p.id] === values[p.id] && !/^mo\d\.param$/.test(p.key))) dirty.set(p.key, fileValue(p, values[p.id])); }
+  for(const p of P){ if(devKnows(p) && !keepsValue(p) && !((p.flags & F_SPARSE) && before[p.id] === values[p.id] && !/^mo\d\.param$/.test(p.key))) dirty.set(p.key, fileValue(p, values[p.id])); }
   dirty.set('name', name);
   await flushParams();
 }
@@ -1831,7 +1889,7 @@ async function poll(){
     if($('#transport').classList.contains('old')){ setTxt($('#bpmNow'), (+s.bpm).toFixed(1)); setTxt($('#clkTxt span'), CLK_NAMES[s.clk] || ''); } // before firmware 2.3.2
     pill($('#stCpu'), 'CPU ' + s.cpu + '%', +s.cpu > 85 ? 'err' : (+s.cpu > 65 ? 'warn' : ''));
     pill($('#stSd'), s.sd === '1' ? 'SD ok' : 'keine SD', s.sd === '1' ? 'ok' : 'warn');
-    $('#stEco').hidden = s.eco !== '1'; $('#stSave').hidden = s.save !== '1'; showEco(s); showModuleCpu(s.mcpu); devPlay = +s.play || 0; devRec = s.rec === '1'; showMotion();
+    { const cap = +s.cap || 0, el = $('#stEco'); el.hidden = s.eco !== '1' && !cap; setTxt(el, s.eco === '1' ? 'CPU-Schutz: Effekte kurz aus' : 'CPU-Schutz: ' + cap + ' Bänder'); } $('#stSave').hidden = s.save !== '1'; showEco(s); showModuleCpu(s.mcpu); devPlay = +s.play || 0; devRec = s.rec === '1'; showMotion();
     currentSlot = +s.slot;
     markCurrentSlot();
     emit('status', s);
@@ -2036,9 +2094,54 @@ const showEco = (() => {
   controls.set('eco', { refresh(){ show(); } }); show();
   return show;
 })();
-[['flt.mix','Filter'],['res.mix','Resonator'],['frz.mix','Freeze'],['dly.mix','Delay'],['rev.mix','Hall'],['mix','Mix ab Filter'],['fx.mix','Gesamt']].forEach(([k, l]) => makeControl(k, $('#grpWet'), {label: l}));
+[['flt.mix','Filter'],['res.mix','Resonator'],['frz.mix','Freeze'],['dly.mix','Delay'],['dly.send','Delay Send'],['rev.mix','Hall'],['rev.send','Hall Send'],['mix','Mix ab Filter'],['fx.mix','Gesamt']].forEach(([k, l]) => makeControl(k, $('#grpWet'), {label: l}));
 ['frz.mix','frz.live','frz.size','frz.blur','frz.shimmer'].forEach(k => makeControl(k, $('#grpFrz')));
-['res.mix','res.chord','res.root','res.octave','res.decay','res.bright','res.detune','res.glide','res.lowcut'].forEach(k => makeControl(k, $('#grpRes')));
+['res.mode','res.mix','res.send','res.chord','res.root','res.octave','res.decay','res.bright','res.detune','res.glide','res.lowcut',
+ 'res.harm','res.stretch','res.shift','res.lfdamp','res.motion','res.mrate','res.mamt','res.unison','res.uniamt'].forEach(k => makeControl(k, $('#grpRes')));
+const RES_SPEC_ONLY = ['res.harm','res.stretch','res.shift','res.lfdamp','res.motion','res.mrate','res.mamt','res.unison','res.uniamt'];
+const RES_BANDS_ONLY = ['res.detune','res.glide'];
+/** sets the resonator to preset i of WF_RES_PRESETS (one undo step) */
+function applyResPreset(i){
+  const r = (window.WF_RES_PRESETS || [])[i]; if(!r) return;
+  for(const [k, v] of Object.entries(r.values)){ const p = byKey[k]; if(p) sendParam(p, v); }
+  if(val('res.mix') <= 0 && byKey['res.mix']) sendParam(byKey['res.mix'], 0.5);
+  refreshAll();
+  toast('Resonator: ' + r.name);
+}
+/** the preset the resonator's settings match now, or -1 */
+function currentResPreset(){
+  return (window.WF_RES_PRESETS || []).findIndex(r => Object.entries(r.values).every(([k, v]) => byKey[k] && Math.abs(val(k) - v) <= Math.max(1e-3, Math.abs(v) * 1e-3)));
+}
+(() => { // resonator card: preset list, show what belongs to the mode
+  const sel = $('#resPreset'), box = $('#grpRes');
+  const list = window.WF_RES_PRESETS || [];
+  sel.innerHTML = '<option value="-1">– eigene Einstellung –</option>';
+  for(const [label, spec] of [['Klassisch (Bänder)', false], ['Spektral', true]]){
+    const g = document.createElement('optgroup'); g.label = label;
+    list.forEach((r, i) => { if(r.spectral === spec){ const o = document.createElement('option'); o.value = i; o.textContent = r.name; g.appendChild(o); } });
+    sel.appendChild(g);
+  }
+  sel.onchange = () => { const i = +sel.value; if(i >= 0) applyResPreset(i); };
+  const show = () => {
+    const spec = val('res.mode') > 0.5;
+    for(const el of box.querySelectorAll('.ctl')){
+      const k = el.querySelector('[data-param]')?.dataset.param;
+      el.style.display = (spec ? RES_BANDS_ONLY.includes(k) : RES_SPEC_ONLY.includes(k)) ? 'none' : '';
+      if(k === 'res.bright') el.querySelector('[data-param]').textContent = spec ? 'Hell' : 'Bright';
+    }
+    const cur = String(currentResPreset());
+    if(sel.value !== cur) sel.value = cur;
+    $('#resModeHint').textContent = spec
+      ? 'Spektral-Resonator: Jeder Ton des Akkords klingt mit seinen Obertönen nach (bis 256 je Ton). „Partial stretch“ drückt sie zusammen (–) oder spreizt sie (+, metallisch), „Partial shift“ verschiebt alles in Halbtönen. „LF damping“ lässt die Bässe kürzer klingen. „Spectral motion“: Chorus = sanftes Schweben, Wander = jede Obertonlinie wandert für sich, Granular = Obertöne gehen zufällig an und aus. „Unison“ doppelt jeden Oberton leicht verstimmt. Rechnet im Spektrum: etwa 27 ms später als das Original.'
+      : 'Band-Resonatoren: Jedes Filterband wird zu einer gestimmten Saite.';
+  };
+  for(const k of ['res.mode', ...RES_SPEC_ONLY, 'res.mix','res.send','res.chord','res.root','res.octave','res.decay','res.bright','res.detune','res.lowcut']){
+    const c = controls.get(k); if(c) controls.set(k, { refresh(){ c.refresh(); show(); } });
+  }
+  for(const el of box.querySelectorAll('input,select')) el.addEventListener('input', () => setTimeout(show, 0));
+  box.querySelectorAll('select').forEach(el => el.addEventListener('change', () => setTimeout(show, 0)));
+  setTimeout(show, 0);
+})();
 (() => { // audio freeze: a button instead of a list
   const p = byKey['frz.on'], b = $('#btnFrz');
   const show = () => { const on = state.values[p.id] > 0.5; b.textContent = on ? 'Auftauen' : 'Klang einfrieren'; b.classList.toggle('primary', on); $('#frzInfo').textContent = on ? 'eingefroren' : ''; };
@@ -2059,7 +2162,7 @@ for(const k of ['res.mix','res.chord','res.root']){ const c = controls.get(k); c
 for(const el of $('#grpRes').querySelectorAll('input,select')) el.addEventListener('input', () => setTimeout(showChord, 0));
 makeControl('shape', $('#grpShape'));
 ['w2.depth','w2.rate','w2.multiply','w2.mode','w2.reverse'].forEach(k => makeControl(k, $('#grpW2')));
-['dly.mode','dly.style','dly.mix','dly.time','dly.sync','dly.div','dly.feedback','dly.drive','dly.wow','dly.tone','dly.tilt','dly.spread'].forEach(k => makeControl(k, $('#grpDly')));
+['dly.mode','dly.style','dly.mix','dly.send','dly.time','dly.sync','dly.div','dly.feedback','dly.drive','dly.wow','dly.tone','dly.tilt','dly.spread'].forEach(k => makeControl(k, $('#grpDly')));
 (() => { // delay card: show what belongs to the chosen kind
   const box = $('#grpDly'), echoOnly = ['dly.style','dly.drive','dly.wow','dly.tone'], specOnly = ['dly.tilt'];
   const show = () => {
@@ -2077,7 +2180,7 @@ makeControl('shape', $('#grpShape'));
   box.querySelector('select')?.addEventListener('change', () => setTimeout(show, 0));
   setTimeout(show, 0); // once everything is set up
 })();
-['rev.mode','rev.mix','rev.size','rev.decay','rev.predelay','rev.damp','rev.lowcut','rev.mod','rev.shimmer','rev.shpitch','rev.width','rev.duck'].forEach(k => makeControl(k, $('#grpRev')));
+['rev.mode','rev.mix','rev.send','rev.size','rev.decay','rev.predelay','rev.damp','rev.lowcut','rev.mod','rev.shimmer','rev.shpitch','rev.width','rev.duck'].forEach(k => makeControl(k, $('#grpRev')));
 (() => { // reverb hold button
   const p = byKey['rev.hold'], b = $('#btnRevHold');
   const show = () => { const on = state.values[p.id] > 0.5; b.textContent = on ? 'Hall loslassen' : 'Hall halten'; b.classList.toggle('primary', on); $('#revHoldInfo').textContent = on ? 'steht' : ''; };
@@ -2921,6 +3024,9 @@ const CFG = {
   cv_out2: {label:'CV-Out 2', opts:null},
   pickup: {label:'Poti-Übernahme', opts:[['catch','Abholen (kein Sprung)'],['jump','Sofort springen']]},
   pot_glide: {label:'Poti-Glide in Sekunden (0 = sofort)', number:[0, 5, 0.01]},
+  scale_mode: {label:'Tonleiter-Korrektur (auch an DIN MIDI Out)', opts:[['off','aus'],['fix','falsche Töne korrigieren'],['mute','falsche Töne stumm'],['white','weiße Tasten spielen die Tonleiter']]},
+  scale_key: {label:'Tonleiter: Grundton', opts:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'].map((t, i) => [String(i), t])},
+  scale_type: {label:'Tonleiter: Art', opts:[['major','Dur'],['minor','Moll'],['harmonic','Harmonisch Moll'],['dorian','Dorisch'],['mixolydian','Mixolydisch'],['phrygian','Phrygisch'],['majpent','Dur-Pentatonik'],['minpent','Moll-Pentatonik'],['blues','Blues']]},
   midi_out: {label:'MIDI an Visuals senden (USB)', opts:[['0','aus'],['1','an']]},
   mout_note: {label:'Visuals: Note je Anschlag (0 = aus)', number:[0, 127, 1]},
   ...Object.fromEntries([1, 2, 3, 4].flatMap(i => [
@@ -2933,7 +3039,7 @@ const CFG = {
   freeze_btn: {label:'Taster 11 friert ein', opts:[['wave','die Welle (mit SHIFT: den Klang)'],['audio','den Klang (mit SHIFT: die Welle)']]},
 };
 CFG.gate2.opts = CFG.gate1.opts; CFG.cv_out2.opts = CFG.cv_out1.opts;
-const cfg = { values: {midi_ch:'0', pc_enable:'0', clock_mode:'steady', stop_mode:'run', clock_led:'1', start_reset:'1', gate1:'reset', gate2:'clock', gate_ppq:'4', tempo:'120', led_mode:'wave', led_flip:'0', global:'in_gain,out_gain,bands,stereo,width,mono_freq', led_bright:'0.8', cv_out1:'wave', cv_out2:'mod1', midi_out:'0', mout_note:'36', 'mout1.src':'wave', 'mout1.cc':'78', 'mout2.src':'in', 'mout2.cc':'77', 'mout3.src':'off', 'mout3.cc':'74', 'mout4.src':'off', 'mout4.cc':'82', pickup:'catch', pot_glide:'0.17', startup:'1', sw17:'bypass', freeze_btn:'wave', routing:'insert', latency:'normal'},
+const cfg = { values: {scale_mode:'off', scale_key:'0', scale_type:'major', midi_ch:'0', pc_enable:'0', clock_mode:'steady', stop_mode:'run', clock_led:'1', start_reset:'1', gate1:'reset', gate2:'clock', gate_ppq:'4', tempo:'120', led_mode:'wave', led_flip:'0', global:'in_gain,out_gain,bands,stereo,width,mono_freq', led_bright:'0.8', cv_out1:'wave', cv_out2:'mod1', midi_out:'0', mout_note:'36', 'mout1.src':'wave', 'mout1.cc':'78', 'mout2.src':'in', 'mout2.cc':'77', 'mout3.src':'off', 'mout3.cc':'74', 'mout4.src':'off', 'mout4.cc':'82', pickup:'catch', pot_glide:'0.17', startup:'1', sw17:'bypass', freeze_btn:'wave', routing:'insert', latency:'normal'},
   pages: [['rate','multiply','ripple','offset','invert','gravity','scan','mix'],
           ['low_cut','low_gain','low_slope','high_cut','high_gain','high_slope','out.width','out_gain'],
           ['react','kick','morph','dly.mix','w2.depth','res.mix','res.decay','smooth']],
@@ -3084,7 +3190,8 @@ log('Editor bereit (' + P.length + ' Parameter, ' + window.WF_FACTORY.length + '
 (() => {
 'use strict';
 const $d = s => document.querySelector('#disp ' + s);
-const PAGE_NAMES = ['MAIN', 'SHAPE', 'LIVE'];
+const PAGE_NAMES = ['MAIN', 'SHAPE', 'LIVE', 'EIGENE'];
+const OWN = 3; // the page of the display alone (not on the device)
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const PLAY_NAMES = ['aus', 'Mute', 'Solo', 'Akkorde'];
 const LED_NAMES = { wave: 'Welle', chase: 'Lauflicht', bands: 'Bänder' };
@@ -3103,7 +3210,18 @@ const panel = () => (D.live && D.live.panel) || null;
 const setText = (el, t) => { if(el && el.textContent !== t) el.textContent = t; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cfgOptName = (k, v) => { const o = (CFG[k] && CFG[k].opts || []).find(x => x[0] === v); return o ? o[1] : v; };
-const pageIds = pg => cfg.pages[pg].map(k => pid(k));
+// own page and pot colours: kept in this browser / iPad
+const POT_COLORS = [['', 'Standard'], ['#ff8a3d', 'Orange'], ['#f2c94c', 'Gelb'], ['#6fcf6f', 'Grün'], ['#4fc3f7', 'Blau'],
+  ['#9b8cff', 'Lila'], ['#ff6fb5', 'Pink'], ['#ff5a5a', 'Rot'], ['#e8ecf2', 'Weiß']];
+const potStyle = (() => {
+  let st = { colors: {}, own: ['rate', 'mix', 'dly.mix', 'dly.send', 'rev.mix', 'rev.send', 'res.mix', 'out_gain'] };
+  try { const j = JSON.parse(localStorage.getItem('wfPotStyle') || 'null'); if(j){ if(j.colors) st.colors = j.colors; if(Array.isArray(j.own) && j.own.length === 8) st.own = j.own; } } catch(e) {}
+  return st;
+})();
+const savePotStyle = () => { try { localStorage.setItem('wfPotStyle', JSON.stringify(potStyle)); } catch(e) {} };
+const potColor = (pg, i) => potStyle.colors[pg + '-' + i] || '';
+const pageKeys = pg => pg === OWN ? potStyle.own : cfg.pages[pg];
+const pageIds = pg => pageKeys(pg).map(k => pid(k));
 
 // ------------------------------------------------------------------ markup
 const root = document.createElement('div');
@@ -3152,8 +3270,8 @@ root.innerHTML = `
     </div>
     <div class="d-card">
       <div class="d-pagebar"><span class="lbl">POTI-SEITE</span>
-        <button data-pg="0">MAIN</button><button data-pg="1">SHAPE</button><button data-pg="2">LIVE</button>
-        <span class="note" id="dPgNote"></span></div>
+        <button data-pg="0">MAIN</button><button data-pg="1">SHAPE</button><button data-pg="2">LIVE</button><button data-pg="3" title="Nur am Display: frei belegbar, ohne Poti am Gerät">EIGENE</button>
+        <span class="note" id="dPgNote"></span><button class="d-edit" id="dEditPots" title="Potis anpassen: antippen = Parameter und Farbe wählen">✎ Anpassen</button></div>
       <div class="d-knobs" id="dKnobs"></div>
     </div>
     <div class="d-hw">
@@ -3183,7 +3301,7 @@ root.innerHTML = `
   </section>
 
   <section class="d-view" data-v="fx">
-    <div class="d-eco" id="dEco">CPU-Schutz aktiv: React, Delay und Hall sind kurz abgeschaltet. Ein Modul aus- und wieder einschalten hebt ihn auf.</div>
+    <div class="d-eco" id="dEco"></div>
     <div class="d-card"><h3>${icon('mix')}Dry/Wet &amp; Module</h3><div class="d-mixer" id="dMixer"></div></div>
     <div class="d-card"><h3>${icon('chain')}Typen</h3><div class="d-segs" id="dFxSegs"></div></div>
   </section>
@@ -3295,7 +3413,10 @@ function showStatus(){
     bar.style.background = cpu > 85 ? 'var(--d-err)' : (cpu > 65 ? 'var(--d-warn)' : 'var(--d-acc)'); }
   setText($d('#dSd'), s.sd === '1' ? 'ok' : 'keine');
   $d('#dSd').style.color = s.sd === '1' ? '' : 'var(--d-warn)';
-  $d('#dEco').classList.toggle('on', s.eco === '1');
+  const cap = +s.cap || 0, eco = $d('#dEco');
+  eco.classList.toggle('on', s.eco === '1' || cap > 0);
+  setText(eco, s.eco === '1' ? 'CPU-Schutz: React, Resonator, Delay und Hall sind kurz aus. Sie kommen von selbst zurück, sobald wieder Luft ist. Dein Preset bleibt, wie es ist.'
+    : (cap ? 'CPU-Schutz: Das Gerät spielt gerade ' + cap + ' Bänder. Sobald wieder Luft ist, kommen alle zurück. Dein Preset bleibt, wie es ist.' : ''));
   if(D.view === 'fx') showMixerCpu();
 }
 
@@ -3342,11 +3463,12 @@ function touchKnob(ke){
     y0 = e.clientY; x0 = e.clientX; moved = false; t0 = Date.now();
     const p = P[ke.id]; n0 = p ? panelToNorm(p, state.values[p.id]) : 0;
     clearTimeout(holdTimer);
-    holdTimer = setTimeout(() => { if(!moved){ pidDown = null; assignPot(shownPage(), ke.i); } }, 650);
+    if(D.editPots) return; // edit mode: a tap opens the pot's settings (pointerup)
+    holdTimer = setTimeout(() => { if(!moved){ pidDown = null; potSheet(shownPage(), ke.i); } }, 650);
     e.preventDefault();
   });
   el.addEventListener('pointermove', e => {
-    if(e.pointerId !== pidDown) return;
+    if(e.pointerId !== pidDown || D.editPots) return;
     const dy = y0 - e.clientY;
     if(!moved && Math.abs(dy) + Math.abs(e.clientX - x0) < 6) return;
     moved = true; clearTimeout(holdTimer);
@@ -3360,6 +3482,7 @@ function touchKnob(ke){
     if(e.pointerId !== pidDown) return;
     pidDown = null; clearTimeout(holdTimer);
     if(moved) return;
+    if(D.editPots){ potSheet(shownPage(), ke.i); return; }
     const p = P[ke.id]; if(!p) return;
     const now = Date.now();
     if(now - lastTap < 320 && dev){ sendParam(p, p.def); refreshOne(p.key); lastTap = 0; } else lastTap = now;
@@ -3369,10 +3492,11 @@ function touchKnob(ke){
 }
 function focus(id, pot, fromHw){ D.focusId = id; D.focusPot = pot; D.focusFromHw = fromHw; D.focusT = Date.now(); }
 
-root.querySelectorAll('.d-pagebar button').forEach(b => b.onclick = () => {
+root.querySelectorAll('.d-pagebar button[data-pg]').forEach(b => b.onclick = () => {
   const pg = +b.dataset.pg, pn = panel();
-  D.pageSel = (pn && pn.page === pg) || D.pageSel === pg ? -1 : pg; // tapping the device's page again: follow SW18
+  D.pageSel = (pn && pn.page === pg) || (D.pageSel === pg && pg !== OWN) ? -1 : pg; // tapping the device's page again: follow SW18
 });
+$d('#dEditPots').onclick = () => { D.editPots = !D.editPots; drawPanel(); if(D.editPots) toast('Poti antippen = Parameter und Farbe wählen'); };
 
 // ================================================================ buttons
 const btnEls = [];
@@ -3462,12 +3586,16 @@ $d('#dStop').onclick = transportStop;
 function drawPanel(){
   const pn = panel(), pg = shownPage(), devPg = pn ? pn.page : -1;
   // page bar
-  root.querySelectorAll('.d-pagebar button').forEach(b => { const n = +b.dataset.pg; b.classList.toggle('on', n === pg); b.classList.toggle('dev', n === devPg); });
-  if(pn) setText($d('#dPgNote'), D.pageSel >= 0 && D.pageSel !== devPg ? 'Vorschau – SW18 steht auf ' + PAGE_NAMES[devPg] + ' (antippen = folgen)' : 'folgt SW18');
+  root.querySelectorAll('.d-pagebar button[data-pg]').forEach(b => { const n = +b.dataset.pg; b.classList.toggle('on', n === pg); b.classList.toggle('dev', n === devPg); });
+  $d('#dEditPots').classList.toggle('on', !!D.editPots);
+  root.querySelector('.d-knobs').classList.toggle('edit', !!D.editPots);
+  if(D.editPots) setText($d('#dPgNote'), pg === OWN ? 'Antippen: Parameter und Farbe (nur am Display)' : 'Antippen: Parameter (auch am Gerät) und Farbe');
+  else if(pg === OWN) setText($d('#dPgNote'), 'nur am Display');
+  else if(pn) setText($d('#dPgNote'), D.pageSel >= 0 && D.pageSel !== devPg ? 'Vorschau – SW18 steht auf ' + PAGE_NAMES[devPg] + ' (antippen = folgen)' : 'folgt SW18');
   // which parameter is in focus: the pot turned last on the device wins
   if(pn && pn.lastPot >= 0 && pn.lastAge < 3 && pn.ids[pn.lastPot] >= 0){
-    if(D.pageSel >= 0 && D.pageSel !== devPg) D.pageSel = -1; // the device is used: follow it
-    focus(pn.ids[pn.lastPot], pn.lastPot, true);
+    if(D.pageSel >= 0 && D.pageSel !== devPg && D.pageSel !== OWN) D.pageSel = -1; // the device is used: follow it
+    if(pg !== OWN) focus(pn.ids[pn.lastPot], pn.lastPot, true);
   }
   const ids = pn && pg === devPg ? pn.ids : pageIds(pg);
   const pick = cfg.values.pickup !== 'jump';
@@ -3481,7 +3609,9 @@ function drawPanel(){
     ke.k.draw(n, pos);
     setText(ke.nm, p ? p.name : '—');
     setText(ke.vl, p ? displayValue(p, v) : '');
-    const cls = 'd-knob' + (p ? '' : ' none') + (D.focusId === id && D.focusPot === i && Date.now() - D.focusT < 4000 ? ' focus' : '')
+    const col = potColor(pg, i);
+    if(ke.col !== col){ ke.col = col; if(col) ke.el.style.setProperty('--kc', col); else ke.el.style.removeProperty('--kc'); }
+    const cls = 'd-knob' + (p ? '' : ' none') + (col ? ' col' : '') + (D.focusId === id && D.focusPot === i && Date.now() - D.focusT < 4000 ? ' focus' : '')
       + (pn && pg === devPg && pn.lastPot === i && pn.lastAge < 25 ? ' hw' : '') + (needPick ? ' pick' : '');
     if(cls !== ke.cls){ ke.cls = cls; ke.el.className = cls; }
   });
@@ -3545,7 +3675,7 @@ function drawChips(pn){
     ['Audio-Freeze', onOff('frz.on') ? 'on' : ''],
     ['Hall hält', onOff('rev.hold') ? 'on' : ''],
     ['Bypass', onOff('bypass') ? 'warn' : ''],
-    ['CPU-Schutz', D.status.eco === '1' ? 'warn' : ''], ['Eco', D.status.save === '1' ? 'on' : ''],
+    ['CPU-Schutz', D.status.eco === '1' || +D.status.cap > 0 ? 'warn' : ''], ['Eco', D.status.save === '1' ? 'on' : ''],
   ];
   if(box.children.length !== list.length){ box.innerHTML = list.map(() => '<span class="d-chip"></span>').join(''); }
   list.forEach(([t, c], i) => { const el = box.children[i]; setText(el, t); const cls = 'd-chip' + (c ? ' ' + c : ''); if(el.className !== cls) el.className = cls; });
@@ -3646,7 +3776,7 @@ function slotActions(s){
 
 // ================================================================= mixer
 const STRIPS = [['flt.mix', 'Filter', 'filter', null, 0], ['res.mix', 'Resonator', 'bell', 'on.res', 1], ['frz.mix', 'Freeze', 'snow', 'on.freeze', 2],
-  ['dly.mix', 'Delay', 'echo', 'on.delay', 3], ['rev.mix', 'Hall', 'hall', 'on.reverb', 4], ['react', 'React', 'ear', 'on.react', -1], ['sup.depth', 'Zähmen', 'ear', null, -1],
+  ['dly.mix', 'Delay', 'echo', 'on.delay', 3], ['dly.send', 'Delay Send', 'echo', null, -1], ['rev.mix', 'Hall', 'hall', 'on.reverb', 4], ['rev.send', 'Hall Send', 'hall', null, -1], ['react', 'React', 'ear', 'on.react', -1], ['sup.depth', 'Zähmen', 'ear', null, -1],
   ['mix', 'Mix ab Filter', 'mix', null, -1], ['fx.mix', 'Gesamt', 'mix', null, 5]];
 const stripEls = [];
 function renderMixer(){
@@ -3670,17 +3800,41 @@ function renderMixer(){
     fd.addEventListener('pointercancel', () => { pidDown = null; });
   }
   const segs = $d('#dFxSegs');
-  for(const [key, label] of [['rev.mode', 'Hall-Typ'], ['dly.mode', 'Delay'], ['dly.style', 'Echo-Stil'], ['filter', 'Filter'], ['lim.on', 'Limiter'], ['eco', 'Eco-Modus']]){
+  for(const [key, label] of [['res.mode', 'Resonator'], ['rev.mode', 'Hall-Typ'], ['dly.mode', 'Delay'], ['dly.style', 'Echo-Stil'], ['filter', 'Filter'], ['lim.on', 'Limiter'], ['eco', 'Eco-Modus']]){
     const p = byKey[key]; if(!p) continue;
     const w = document.createElement('div'); w.className = 'd-seg'; w.innerHTML = `<small>${esc(label)}</small><div></div>`;
     const row = w.lastChild;
     (key === 'eco' ? ['Bei Bedarf', 'Immer'] : p.enumNames).forEach((n, v) => { const b = document.createElement('button'); b.textContent = n; b.dataset.v = v; b.onclick = () => { if(dev){ sendParam(p, v); refreshOne(key); } }; row.appendChild(b); });
     segs.appendChild(w); stripEls.push({ seg: row, p });
   }
+  if((window.WF_RES_PRESETS || []).length && byKey['res.mode']){ // resonator presets: a list in a sheet
+    const w = document.createElement('div'); w.className = 'd-seg'; w.innerHTML = '<small>Resonator-Preset</small><div></div>';
+    const b = document.createElement('button'); b.className = 'on'; w.lastChild.appendChild(b);
+    b.onclick = () => { if(dev) resPresetSheet(); };
+    segs.appendChild(w); stripEls.push({ rp: b });
+  }
+}
+function resPresetSheet(){
+  sheet('Resonator-Preset', box => {
+    const cur = currentResPreset();
+    for(const [label, spec] of [['Klassisch (Bänder)', false], ['Spektral', true]]){
+      const h = document.createElement('small'); h.className = 'd-plbl'; h.textContent = label; box.appendChild(h);
+      const row = document.createElement('div'); row.className = 'd-rplist';
+      window.WF_RES_PRESETS.forEach((r, i) => {
+        if(r.spectral !== spec) return;
+        const b = document.createElement('button'); b.textContent = r.name; b.classList.toggle('on', i === cur);
+        b.onclick = () => { applyResPreset(i); closeSheet(); drawMixer(); };
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    }
+    const c = document.createElement('button'); c.textContent = 'Schließen'; c.onclick = closeSheet; box.appendChild(c);
+  });
 }
 function drawMixer(){
   for(const se of stripEls){
     if(se.seg){ const v = Math.round(state.values[se.p.id]); [...se.seg.children].forEach(b => b.classList.toggle('on', +b.dataset.v === v)); continue; }
+    if(se.rp){ const i = currentResPreset(); setText(se.rp, (i >= 0 ? window.WF_RES_PRESETS[i].name : 'eigene Einstellung') + ' ›'); continue; }
     const v = state.values[se.p.id], n = panelToNorm(se.p, v);
     se.fill.style.height = (n * 100).toFixed(1) + '%'; se.cap.style.bottom = (n * 100).toFixed(1) + '%';
     setText(se.vl, displayValue(se.p, v));
@@ -3705,13 +3859,14 @@ const FORM_AUDIO = ['routing', 'latency', 'startup', 'cv_out1', 'cv_out2'];
 function renderSetup(){
   const pm = $d('#dPageMap'); pm.innerHTML = '';
   const devPg = panel() ? panel().page : -1;
-  for(let pg = 0; pg < 3; pg++){
+  for(let pg = 0; pg < 4; pg++){
     const h = document.createElement('div'); h.className = 'pg' + (pg === devPg ? ' dev' : '');
-    h.innerHTML = `<span>${PAGE_NAMES[pg]}</span><small>${['oben', 'Mitte', 'unten'][pg]}${pg === devPg ? ' · aktiv' : ''}</small>`; pm.appendChild(h);
+    h.innerHTML = `<span>${PAGE_NAMES[pg]}</span><small>${['oben', 'Mitte', 'unten', 'nur Display'][pg]}${pg === devPg ? ' · aktiv' : ''}</small>`; pm.appendChild(h);
     for(let i = 0; i < 8; i++){
-      const p = byKey[cfg.pages[pg][i]], b = document.createElement('button');
+      const p = byKey[pageKeys(pg)[i]], b = document.createElement('button'), col = potColor(pg, i);
       b.innerHTML = `<small>Poti ${i + 1}</small><b>${esc(p ? p.name : '— keiner —')}</b>`;
-      b.onclick = () => assignPot(pg, i); pm.appendChild(b);
+      if(col) b.style.boxShadow = 'inset 3px 0 0 ' + col;
+      b.onclick = () => potSheet(pg, i); pm.appendChild(b);
     }
   }
   fillForm($d('#dFormUi'), FORM_UI); fillForm($d('#dFormMidi'), FORM_MIDI); fillForm($d('#dFormAudio'), FORM_AUDIO);
@@ -3777,11 +3932,39 @@ $d('#dCfgSave').onclick = async () => {
   showCfgState();
 };
 $d('#dCfgRead').onclick = async () => { if(!dev) return; await readConfig(); D.unsaved = false; renderSetup(); toast('Einstellungen vom Gerät gelesen'); };
+/** one pot: what it controls and its colour */
+function potSheet(pg, i){
+  const p = byKey[pageKeys(pg)[i]];
+  sheet('Poti ' + (i + 1) + ' · ' + PAGE_NAMES[pg], box => {
+    const cur = document.createElement('button'); cur.className = 'd-pcur';
+    cur.innerHTML = `<small>Steuert</small><b>${esc(p ? p.name : '— keiner —')}</b><span>ändern ›</span>`;
+    cur.onclick = () => { closeSheet(); assignPot(pg, i); }; box.appendChild(cur);
+    if(pg !== OWN){ const n = document.createElement('p'); n.className = 'd-pnote'; n.textContent = 'Gilt auch für das echte Poti am Gerät (Einstellungen, zum Behalten auf SD sichern).'; box.appendChild(n); }
+    const h = document.createElement('small'); h.className = 'd-plbl'; h.textContent = 'Farbe'; box.appendChild(h);
+    const row = document.createElement('div'); row.className = 'd-swatches';
+    const now = potColor(pg, i);
+    POT_COLORS.forEach(([c, name]) => {
+      const b = document.createElement('button'); b.title = name; b.setAttribute('aria-label', name);
+      if(c) b.style.background = c; else b.classList.add('std');
+      b.classList.toggle('on', c === now);
+      b.onclick = () => { if(c) potStyle.colors[pg + '-' + i] = c; else delete potStyle.colors[pg + '-' + i]; savePotStyle(); closeSheet(); drawPanel(); if(D.view === 'setup') renderSetup(); };
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    const all = document.createElement('button'); all.textContent = 'Ganze Seite in dieser Farbe';
+    all.onclick = () => { const c = potColor(pg, i); for(let k = 0; k < 8; k++){ if(c) potStyle.colors[pg + '-' + k] = c; else delete potStyle.colors[pg + '-' + k]; } savePotStyle(); closeSheet(); drawPanel(); if(D.view === 'setup') renderSetup(); };
+    box.appendChild(all);
+    const c = document.createElement('button'); c.textContent = 'Fertig'; c.onclick = closeSheet; box.appendChild(c);
+  });
+}
 function assignPot(pg, i){
-  pickParam('Poti ' + (i + 1) + ' auf Seite ' + PAGE_NAMES[pg], cfg.pages[pg][i], key => {
-    cfg.pages[pg][i] = key;
-    cfgSend('page' + (pg + 1) + '.pot' + (i + 1) + '=' + key);
-    D.cfgBusy = true; try { renderConfig(); } finally { D.cfgBusy = false; }
+  pickParam('Poti ' + (i + 1) + ' auf Seite ' + PAGE_NAMES[pg], pageKeys(pg)[i], key => {
+    if(pg === OWN){ potStyle.own[i] = key; savePotStyle(); }
+    else {
+      cfg.pages[pg][i] = key;
+      cfgSend('page' + (pg + 1) + '.pot' + (i + 1) + '=' + key);
+      D.cfgBusy = true; try { renderConfig(); } finally { D.cfgBusy = false; }
+    }
     if(D.view === 'setup') renderSetup();
     toast('Poti ' + (i + 1) + ' (' + PAGE_NAMES[pg] + '): ' + (byKey[key] ? byKey[key].name : 'keiner'));
   });
